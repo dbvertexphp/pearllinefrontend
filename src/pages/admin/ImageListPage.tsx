@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 import {
   AddImagesDescriptionPage,
   type ImageGuideRecord,
@@ -265,7 +266,7 @@ export const ImageListPage: React.FC<ImageListPageProps> = ({
                       {(item.images || []).slice(0, 3).map((imgSrc, imgIdx) => (
                         <img
                           key={`${item.id}-img-${imgIdx}`}
-                          src={imgSrc}
+                          src={resolveAssetUrl(imgSrc) || imgSrc}
                           alt={`${item.title} ${imgIdx + 1}`}
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).src =

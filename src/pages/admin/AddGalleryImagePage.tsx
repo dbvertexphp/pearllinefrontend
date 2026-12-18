@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 
 export interface GalleryRecord {
   id: string;
@@ -227,7 +228,7 @@ export const AddGalleryImagePage: React.FC<AddGalleryImagePageProps> = ({
           {previewUrl && (
             <div style={{ marginTop: "10px" }}>
               <img
-                src={previewUrl}
+                src={resolveAssetUrl(previewUrl) || previewUrl}
                 alt={title || "Gallery preview"}
                 style={{
                   width: "96px",

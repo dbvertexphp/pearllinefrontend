@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 import { AddVideoPage, type VideoRecord } from "./AddVideoPage";
 
 interface VideoListPageProps {
@@ -334,7 +335,7 @@ export const VideoListPage: React.FC<VideoListPageProps> = ({
                       }}>
                       {video.imageUrl ?
                         <img
-                          src={video.imageUrl}
+                          src={resolveAssetUrl(video.imageUrl) || video.imageUrl}
                           alt={video.title}
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).src =

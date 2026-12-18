@@ -152,7 +152,7 @@ export async function removeAdminProfileImage() {
 /** Turns a stored image path like /uploads/profile/x.jpg into a URL the browser can load. */
 export function resolveAssetUrl(path?: string) {
   if (!path) return undefined
-  if (/^https?:\/\//.test(path)) return path
+  if (/^(https?:\/\/|blob:|data:)/i.test(path)) return path
   if (API_ORIGIN) {
     const normalized = path.startsWith('/') ? path : `/${path}`
     return `${API_ORIGIN}${normalized}`

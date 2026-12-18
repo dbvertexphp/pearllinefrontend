@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 
 export interface ImageGuideRecord {
   id: string;
@@ -434,7 +435,7 @@ export const AddImagesDescriptionPage: React.FC<
               {previewUrls.slice(0, 3).map((src, idx) => (
                 <img
                   key={`${src}-${idx}`}
-                  src={src}
+                  src={resolveAssetUrl(src) || src}
                   alt={`${title || "Preview"} ${idx + 1}`}
                   style={{
                     width: "84px",

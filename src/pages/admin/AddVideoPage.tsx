@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 
 export interface VideoRecord {
   id: string;
@@ -239,7 +240,7 @@ export const AddVideoPage: React.FC<AddVideoPageProps> = ({
           {previewUrl && (
             <div style={{ marginTop: "10px" }}>
               <img
-                src={previewUrl}
+                src={resolveAssetUrl(previewUrl) || previewUrl}
                 alt={title || "Video preview"}
                 style={{
                   width: "96px",

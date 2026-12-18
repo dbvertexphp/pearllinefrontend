@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 import { AddGalleryImagePage, type GalleryRecord } from "./AddGalleryImagePage";
 
 interface GalleryListPageProps {
@@ -226,7 +227,7 @@ export const GalleryListPage: React.FC<GalleryListPageProps> = ({
                   <td style={{ padding: "12px 14px" }}>
                     {item.imageUrl ?
                       <img
-                        src={item.imageUrl}
+                        src={resolveAssetUrl(item.imageUrl) || item.imageUrl}
                         alt={item.title}
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).src =

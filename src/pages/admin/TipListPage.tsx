@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 import { AddTipPage, type TipRecord } from "./AddTipPage";
 
 interface TipListPageProps {
@@ -322,7 +323,7 @@ export const TipListPage: React.FC<TipListPageProps> = ({
                       }}>
                       {tip.imageUrl ?
                         <img
-                          src={tip.imageUrl}
+                          src={resolveAssetUrl(tip.imageUrl) || tip.imageUrl}
                           alt={tip.title}
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).src =

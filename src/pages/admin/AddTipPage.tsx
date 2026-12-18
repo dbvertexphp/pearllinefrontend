@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 
 export interface TipRecord {
   id: string;
@@ -227,7 +228,7 @@ export const AddTipPage: React.FC<AddTipPageProps> = ({
           {previewUrl && (
             <div style={{ marginTop: "10px" }}>
               <img
-                src={previewUrl}
+                src={resolveAssetUrl(previewUrl) || previewUrl}
                 alt={title || "Tip preview"}
                 style={{
                   width: "120px",

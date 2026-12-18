@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { resolveAssetUrl } from "../../lib/api";
 import { AddBannerPage, type BannerRecord } from "./AddBannerPage";
 
 interface BannerListPageProps {
@@ -361,7 +362,7 @@ export const BannerListPage: React.FC<BannerListPageProps> = ({
                       }}>
                       {banner.imageUrl ?
                         <img
-                          src={banner.imageUrl}
+                          src={resolveAssetUrl(banner.imageUrl) || banner.imageUrl}
                           alt={banner.title}
                           onError={(e) => {
                             (e.currentTarget as HTMLImageElement).src =
